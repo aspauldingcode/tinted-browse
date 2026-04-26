@@ -1,0 +1,48 @@
+name: TintedBrowse
+options:
+  bundleIdPrefix: com.aspauldingcode
+
+targets:
+  # The main macOS application that hosts the extension
+  "TintedBrowse (macOS)":
+    type: application
+    platform: macOS
+    sources:
+      - path: packages/webkit-extension/macOS (App)
+      - path: packages/webkit-extension/Shared (App)/ViewController.swift
+    resources:
+      - path: packages/webkit-extension/Shared (App)/Assets.xcassets
+      - path: packages/webkit-extension/macOS (App)/Base.lproj
+    dependencies:
+      - target: "TintedBrowse Extension (macOS)"
+    settings:
+      base:
+        PRODUCT_NAME: TintedBrowse
+        MACOSX_DEPLOYMENT_TARGET: "10.15"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_NSMainStoryboardFile: Main
+
+  # The Safari Web Extension itself
+  "TintedBrowse Extension (macOS)":
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: packages/webkit-extension/Shared (Extension)
+      - path: packages/webkit-extension/macOS (Extension)
+    resources:
+      - path: packages/webkit-extension/WebExtensionResources
+    settings:
+      base:
+        PRODUCT_NAME: "TintedBrowse Extension"
+        MACOSX_DEPLOYMENT_TARGET: "10.15"
+        INFOPLIST_FILE: "packages/webkit-extension/macOS (Extension)/Info.plist"
+
+# Explicitly define the scheme to ensure it's created correctly
+schemes:
+  "TintedBrowse (macOS)":
+    build:
+      targets:
+        "TintedBrowse (macOS)": all
+    run:
+      config: Debug

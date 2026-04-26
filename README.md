@@ -61,4 +61,6 @@ Then, you can import the module in your `home-manager` configuration:
 
 ### WebKit (Safari)
 
-Instructions for testing on Safari will be added here.
+1.  Run `nix run .#xcodegen` to generate the Xcode project.
+2.  Open the generated `TintedBrowse.xcodeproj` file in Xcode.
+3.  Build and run the project from Xcode. This will launch Safari with the extension installed and ready for debugging.

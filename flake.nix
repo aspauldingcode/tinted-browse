@@ -12,9 +12,21 @@
         "buildInputs" = with nixpkgs.legacyPackages.${system}; [
           nodejs
           git
+          xcodegen
         ];
       };
 
       homeManagerModules.default = import ./nix/hm-module.nix;
+
+      packages.xcodegen = nixpkgs.legacyPackages.${system}.writeShellApplication { 
+        name = "xcodegen";
+        runtimeInputs = [ nixpkgs.legacyPackages.${system}.xcodegen ];
+        text = ''
+          set -e
+          xcodegen
+          echo "✅ Generated TintedBrowse.xcodeproj in the repository root."
+        '';
+      };
+
     });
 }
